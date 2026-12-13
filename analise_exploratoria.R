@@ -26,7 +26,10 @@ print(
   ggplot(long, aes(data_ini, valor)) +
     geom_line(color = "steelblue") +
     facet_wrap(~variavel, scales = "free_y", ncol = 1) +
-    labs(x = "Data", y = NULL)
+    labs(x = "Data", y = NULL) +
+    scale_x_date(breaks = seq(as.Date("2010-01-01"), as.Date("2026-01-01"), "6 months"),
+                 date_labels = "%m/%Y") +
+    theme(axis.text.x = element_text(angle = 90, vjust = 0.5))
 )
 
 # 2. Histogramas
