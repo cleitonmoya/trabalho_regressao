@@ -29,7 +29,27 @@ print(
 )
 
 # 3. Diagramas de dispersão cruzando as variáveis
-pairs(data[vars])
+op <- par(mfrow = c(4, 4), mar = c(0, 0, 0, 0), oma = c(4, 4, 1, 1))
+for (i in vars) {       # linhas
+  for (j in vars) {     # colunas
+    if (i == j) {
+      hist(data[[j]], main = "", axes = FALSE, col = "steelblue", border = "steelblue")
+    } else {
+      plot(data[[j]], data[[i]], axes = FALSE, pch = 16, col = adjustcolor("steelblue", 0.3))
+    }
+    box()
+    # Nomes e eixos somente nas bordas
+    if (j == vars[1]) {
+      if (i != j) axis(2)
+      mtext(i, side = 2, line = 2.5)
+    }
+    if (i == vars[4]) {
+      axis(1)
+      mtext(j, side = 1, line = 2.5)
+    }
+  }
+}
+par(op)
 
 # 4. Estatísticas descritivas básicas
 print(sapply(data[vars], function(x) c(min = min(x), max = max(x), media = mean(x))))
